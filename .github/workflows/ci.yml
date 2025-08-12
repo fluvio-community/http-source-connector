@@ -32,7 +32,7 @@ jobs:
       RUSTV: ${{ matrix.rust }}
       TARGET: ${{ matrix.rust-target }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install Rust stable
         uses: actions-rs/toolchain@v1
         with:
@@ -71,7 +71,7 @@ jobs:
     env:
       RUST_BACKTRACE: full
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install Fluvio Local Cluster
         timeout-minutes: 10
         uses: infinyon/fluvio@master
@@ -79,7 +79,7 @@ jobs:
           version: stable
       - name: Check Fluvio Installation
         run: make test_fluvio_install
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install Rust stable
         uses: actions-rs/toolchain@v1
         with:
